@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noimageindex,noarchive"><title>WEEKENDS</title>
+<style>*{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#fff;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}#c{position:fixed;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#s{position:fixed;right:clamp(14px,4vw,36px);top:clamp(14px,4vw,36px);border:0;border-radius:50%;width:56px;height:56px;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.off .on1,.on .off1{display:none}</style></head><body>
+<video id="v" muted autoplay playsinline loop preload="metadata" disablepictureinpicture disableremoteplayback></video><div id="c"></div>
+<button id="s" class="off" aria-label="소리 켜기/끄기"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on1" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/><path class="off1" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<script>
+const p=(new URLSearchParams(location.search).get('p')||'').replace(/[^a-z0-9-]/g,''),v=document.getElementById('v'),s=document.getElementById('s');let first=true;
+v.muted=true;v.src='v/'+p+'.mp4';const play=()=>v.play().catch(()=>{});
+s.onclick=document.getElementById('c').onclick=()=>{v.muted=!v.muted;if(!v.muted&&first){first=false;v.currentTime=0}s.className=v.muted?'off':'on';play()};
+new IntersectionObserver(([e])=>e.isIntersecting?play():v.pause(),{threshold:.05}).observe(v);
+for(const n of['contextmenu','dragstart','selectstart'])addEventListener(n,e=>e.preventDefault());
+</script></body></html>
